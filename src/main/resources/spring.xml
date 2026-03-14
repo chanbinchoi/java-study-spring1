@@ -1,0 +1,9 @@
+<!--스프링 컨테이너에 alien이라는 이름의 Alien 객체를 빈(Bean)으로 등록-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id = "alien" class="com.telusko.Alien">
+    </bean>
+</beans>
