@@ -1,9 +1,33 @@
 <!--스프링 컨테이너에 alien이라는 이름의 Alien 객체를 빈(Bean)으로 등록-->
-<beans xmlns="http://www.springframework.org/schema/beans"
-       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns="http://www.springframework.org/schema/beans"
        xsi:schemaLocation="
         http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <bean id = "alien" class="com.telusko.Alien">
+    <!--    (기본)scope="singleton" : 컨테이너 안에 alien1 객체를 1개만 생성-->
+    <!--    scope="prototype" : getBean("alien1")을 *호출할 때*마다 새 객체를 생성-->
+    <bean id="alien1" class="com.telusko.Alien">
+        <!--        객체를 만드는 순간 생성자에 값을 넘기는 방식-->
+        <!--        방식1. type : 생성자 파라미터를 자료형으로 구분해서 값을 넣음-->
+        <!--        <constructor-arg type="com.telusko.Laptop" ref="lap1"/>-->
+        <!--        <constructor-arg type="int" value="21"/>-->
+
+        <!--        방식2. index : 생성자 파라미터를 몇 번째 자리인지로 구분해서 값을 넣음-->
+        <!--        <constructor-arg index="1" ref="lap1"/>-->
+        <!--        <constructor-arg index="0" value="21"/>-->
+
+        <!--        방식3. name : 생성자 파라미터를 이름으로 구분해서 값을 넣음-->
+        <constructor-arg name="lap" ref="lap1"/>
+        <constructor-arg name="age" value="21"/>
+
+        <!--        setter를 이용해서 값을 넣는 설정-->
+        <!--        <property name="lap" ref="lap1"/>-->
+    </bean>
+
+    <!--    기본(singleton) : 초기화 시점에 바로 생성-->
+    <bean id="lap1" class="com.telusko.Laptop">
+    </bean>
+
+    <bean id="lap2" class="com.telusko.Laptop">
     </bean>
 </beans>
