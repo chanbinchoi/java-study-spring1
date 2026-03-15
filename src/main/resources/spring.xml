@@ -4,30 +4,45 @@
        xsi:schemaLocation="
         http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <!--    (기본)scope="singleton" : 컨테이너 안에 alien1 객체를 1개만 생성-->
-    <!--    scope="prototype" : getBean("alien1")을 *호출할 때*마다 새 객체를 생성-->
-    <bean id="alien1" class="com.telusko.Alien">
-        <!--        객체를 만드는 순간 생성자에 값을 넘기는 방식-->
-        <!--        방식1. type : 생성자 파라미터를 자료형으로 구분해서 값을 넣음-->
+    <!-- 기본은 singleton: 컨테이너당 빈 1개를 만들어 재사용 -->
+    <!-- prototype: getBean() 할 때마다 새 객체 생성 -->
+    <!--    <bean id="alien1" class="com.telusko.Alien" scope="prototype">-->
+
+    <!-- autowire="byType" : 프로퍼티의 타입으로 자동 주입 -->
+    <!-- autowire="byName" : 프로퍼티의 이름과 같은 id의 빈을 찾아 자동 주입 -->
+    <bean id="alien1" class="com.telusko.Alien" autowire="byType">
+
+        <!-- property: setter 주입 -->
+        <!-- value: 단순 값 주입 -->
+        <!-- ref: 다른 빈 객체 참조 주입 -->
+        <property name="age" value="21"/>
+        <property name="com">
+            <!-- Inner Bean : 이 객체를 오직 한 군데에서만 사용할 때 (Laptop 객체가 alien1의 com으로만 쓰이고, 다른 곳에서는 재사용할 필요가 없을 때) -->
+            <bean class="com.telusko.Laptop"/>
+        </property>
+
+        <!-- constructor-arg: 생성자 주입 -->
+
+        <!--        방식1. type : 타입 기준-->
         <!--        <constructor-arg type="com.telusko.Laptop" ref="lap1"/>-->
         <!--        <constructor-arg type="int" value="21"/>-->
 
-        <!--        방식2. index : 생성자 파라미터를 몇 번째 자리인지로 구분해서 값을 넣음-->
+        <!--        방식2. index : 순서 기준-->
         <!--        <constructor-arg index="1" ref="lap1"/>-->
         <!--        <constructor-arg index="0" value="21"/>-->
 
-        <!--        방식3. name : 생성자 파라미터를 이름으로 구분해서 값을 넣음-->
-        <constructor-arg name="lap" ref="lap1"/>
-        <constructor-arg name="age" value="21"/>
+        <!--        방식3. name : 파라미터 이름 기준-->
+        <!--        <constructor-arg name="lap" ref="lap1"/>-->
+        <!--        <constructor-arg name="age" value="21"/>-->
 
-        <!--        setter를 이용해서 값을 넣는 설정-->
-        <!--        <property name="lap" ref="lap1"/>-->
     </bean>
 
-    <!--    기본(singleton) : 초기화 시점에 바로 생성-->
-    <bean id="lap1" class="com.telusko.Laptop">
-    </bean>
+    <!-- 기본은 singleton: 컨테이너당 빈 1개를 만들어 재사용 -->
+    <!--    primary="true" : 같은 타입 후보가 여러 개일 때 기본 우선 선택-->
+    <!--    <bean id="com1" class="com.telusko.Laptop" primary="true">-->
+    <!--    </bean>-->
 
-    <bean id="lap2" class="com.telusko.Laptop">
-    </bean>
+    <!--    lazy-init="true" : 빈을 컨테이너 시작 시 바로 만들지 않고, 실제로 참조되거나 getBean()으로 요청될 때까지 생성을 미룸-->
+    <!--    <bean class="com.telusko.Desktop" lazy-init="true">-->
+    <!--    </bean>-->
 </beans>
